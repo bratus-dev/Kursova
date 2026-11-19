@@ -1,97 +1,62 @@
 <!DOCTYPE html>
-  <html lang="uk">
-    <head>
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Ресторан Verde Garden</title>
-      <link rel="stylesheet" href="css/style.css">
-      <script src="script.js" defer></script>
-    </head>
-    <body>
-    <div class="main-screen">
-      <div class="image-banner">
-        <img src="assets/hero-backround.webp" alt="banner-main">
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Velluto</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/block1.css">
+    <link rel="stylesheet" href="css/block2.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <img src="assets/burger-menu.svg" alt="Menu" class="burger-menu">
+      <button class="shop-btn">SHOP</button>
+      <img src="assets/logo.svg" alt="Velluto" class="logo">
+      <div class="header-buttons">
+        <img src="assets/theme.svg" alt="Theme" class="header-button">
+        <img src="assets/user.svg" alt="User" class="header-button">
+        <img src="assets/cart.svg" alt="Cart" class="header-button">
       </div>
-
-        <header class="cap">
-
-          <div class="logo">
-            <img src="assets/icons/restaurant-logo.svg" alt="Логотип">
-          </div>
-
-          <nav class="cap-info">
-            <a href="tel:+380(67)-245-18-36">+380 (67)-245-18-36</a>
-            <a href="https://maps.google.com">вул. Красноармійська, 89А</a>
-          </nav>
-
-                <ul class="cap-actions">
-                  <li>
-                    <a href="#"><img src="assets/icons/location.svg" alt="Локація"></a>
-                  </li>
-                  <li>
-
-                    <button class="burger-btn" aria-label="Відкрити меню">
-                      <img src="assets/icons/misc.svg" alt="меню">
-                    </button>
-                  </li>
-                </ul>
-
-              <nav class="nav-menu">
-                <a href="#">Меню з фото</a>
-                <a href="#">Барна мапа</a>
-                <a href="#">Зона доставки</a>
-                <a href="#">Доставка</a>
-                <a href="#">Мій кошик</a>
-                <a href="#">Забронювати столик</a>
-              </nav>
-
-        </header>
-
-        <section class="hero">
-          <h1>
-            ІТАЛЬЙСЬКИЙ<br>
-            РЕСТОРАН<br>
-            VERDE GARDEN
-          </h1>
-          <div class="hero-actions">
-            <a href="#">Забронювати столик</a>
-            <a href="#">Переглянути меню</a>
-            <a href="#">Замовити доставку</a>
-          </div>
-        </section>
-      </div>
-
-        <section class="content1">
-          <h2>Наше меню</h2>
-          <div class="menu-selection">
-            <article class="menu-card">
-              <div class="block1">
-                <img src="assets/menu-selection1.webp" alt="Сніданки">
-                <h3>Сніданки</h3>
-                <a href="breakfasts" class="menu-link">Перейти</a>
-              </div>
-            </article>
-            <article class="menu-card">
-              <div class="block2">
-                <img src="assets/menu-selection2.webp" alt="Головне меню">
-                <h3>Головне меню</h3>
-                <a href="main" class="menu-link">Перейти</a>
-              </div>
-            </article>
-            <article class="menu-card">
-              <div class="block3">
-                <img src="assets/menu-selection3.webp" alt="Барна мапа">
-                <h3>Барна мапа</h3>
-                <a href="drinks" class="menu-link">Перейти</a>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <footer class="footer">
-          <p>вул. Красноармійська, 89А, ЖК «Паркова Алея», м. Київ, Печерськ</p>
-          <p><a href="tel:+380(67)-245-18-36">+380(67)-245-18-36</a></p>
-          <p><a href="mailto:info@verdegarden.ua">info@verdegarden.ua</a></p>
-        </footer>
-    </body>
-  </html>
+    </header>
+    <section class="hero">
+      <img src="assets/hero.webp" alt="Velluto" class="hero-img">
+      <h1 class="hero-text">Discover the<br>magic of the<br>christmas<br>with VELLUTO</h1>
+      <button class="hero-btn">
+        <img src="assets/button-arrow.svg" alt="" class="hero-btn-arrow hero-btn-arrow--left">
+        <span class="hero-btn-text">GO TO THE SHOP</span>
+        <img src="assets/button-arrow.svg" alt="" class="hero-btn-arrow hero-btn-arrow--right">
+      </button>
+    </section>
+    <div class="spacer"></div>
+    <section class="intro-section">
+      <p class="intro-text">
+        <span class="intro-line"><span class="intro-line-inner">In the heart of the</span></span>
+        <span class="intro-line"><span class="intro-line-inner">city, with the city in</span></span>
+        <span class="intro-line"><span class="intro-line-inner">our heart since 1928.</span></span>
+      </p>
+    </section>
+    <div class="spacer"></div>
+    <section class="content-section">
+      <p class="content-text">
+        <span class="content-line"><span class="content-line-inner">FROM FLORENCE,</span></span>
+        <span class="content-line"><span class="content-line-inner">WITH LOVE</span></span>
+      </p>
+    </section>
+    <section class="gallery-section">
+      <img src="assets/chocolate1.webp" alt="Chocolate 1" class="gallery-img">
+      <img src="assets/chocolate2.webp" alt="Chocolate 2" class="gallery-img">
+      <img src="assets/chocolate3.webp" alt="Chocolate 3" class="gallery-img">
+    </section>
+    <section class="description-section">
+      <p class="description-text">Indulge in the flavors of our finest creations. Order a taste of sweetness and refinement, with our masterpieces delivered straight to your door, bringing the essence of our pastry art to you, no matter where you are.</p>
+      <button class="purchase-btn">
+        <img src="assets/button-arrow.svg" alt="" class="purchase-btn-arrow purchase-btn-arrow--left">
+        <span class="purchase-btn-text">PURCHASE NOW</span>
+        <img src="assets/button-arrow.svg" alt="" class="purchase-btn-arrow purchase-btn-arrow--right">
+      </button>
+    </section>
+  </body>
+</html>
