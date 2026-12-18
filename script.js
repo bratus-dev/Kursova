@@ -114,3 +114,42 @@ if (animatedSections.length > 0) {
 
   animatedSections.forEach((section) => observer.observe(section));
 }
+
+const galleryImages = document.querySelectorAll('.gallery-section .gallery-img');
+
+if (galleryImages.length > 0) {
+  const availableChocolates = [
+    { src: 'assets/chocolate1.webp', alt: 'Chocolate 1' },
+    { src: 'assets/chocolate2.webp', alt: 'Chocolate 2' },
+    { src: 'assets/chocolate3.webp', alt: 'Chocolate 3' },
+    { src: 'assets/chocolate4.webp', alt: 'Chocolate 4' },
+    { src: 'assets/chocolate5.webp', alt: 'Chocolate 5' },
+    { src: 'assets/chocolate6.webp', alt: 'Chocolate 6' },
+  ];
+
+  const requiredSources = new Set([
+    'assets/chocolate1.webp',
+    'assets/chocolate6.webp',
+  ]);
+
+  const shuffle = (items) => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+  };
+
+  let selectedChocolates = [];
+  do {
+    shuffle(availableChocolates);
+    selectedChocolates = availableChocolates.slice(0, galleryImages.length);
+  } while (!selectedChocolates.some((item) => requiredSources.has(item.src)));
+
+  galleryImages.forEach((img, index) => {
+    const selected = selectedChocolates[index];
+    if (selected) {
+      img.src = selected.src;
+      img.alt = selected.alt;
+    }
+  });
+}
