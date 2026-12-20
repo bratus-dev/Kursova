@@ -72,7 +72,7 @@ if (header) {
   );
 }
 
-const animatedSections = document.querySelectorAll('.intro-section, .content-section');
+const animatedSections = document.querySelectorAll('.intro-section, .origin-section');
 
 if (animatedSections.length > 0) {
   let lastScrollY = window.scrollY;
@@ -152,13 +152,13 @@ if (galleryImages.length > 0) {
   });
 }
 
-const block3 = document.querySelector('.scroll-animation');
+const block3 = document.querySelector('.patisserie-section');
 
 if (block3) {
-  const mediaClip = block3.querySelector('.image-mask');
-  const img = block3.querySelector('.main-image');
-  const leftText = block3.querySelector('.text-left');
-  const rightText = block3.querySelector('.text-right');
+  const mediaClip = block3.querySelector('.img-frame');
+  const img = block3.querySelector('.banner-img');
+  const leftText = block3.querySelector('.patisserie-text-left');
+  const rightText = block3.querySelector('.patisserie-text-right');
 
   if (mediaClip && img && leftText && rightText) {
     const IMAGE_ASPECT = 2400 / 3600;
@@ -182,8 +182,8 @@ if (block3) {
       const headerH = Math.min(100, Math.round(H * 0.12));
       const availH = Math.max(H - headerH, 240);
 
-      const side0 = W <= 768 ? 16 : 30;
-      const top0 = headerH;
+      const side0 = 0;
+      const top0 = 0;
       const bottom0 = 0;
       const W0 = Math.max(W - side0 * 2, 100);
       const H0 = Math.max(H - top0 - bottom0, 100);
@@ -321,5 +321,309 @@ if (block3) {
 
     window.addEventListener('scroll', requestTick, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
+  }
+}
+
+const block4 = document.querySelector('.bistrot-section');
+
+if (block4) {
+  const bannerStorefront = block4.querySelector('.storefront-banner');
+  const bannerBistrot = block4.querySelector('.bistrot-banner');
+
+  if (bannerStorefront && bannerBistrot) {
+    const bistrotFrame = bannerBistrot.querySelector('.img-frame');
+    const bistrotImg = bannerBistrot.querySelector('.banner-img');
+    const bistrotContent = bannerBistrot.querySelector('.banner-content');
+
+    if (bistrotFrame && bistrotImg && bistrotContent) {
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeInOutCubic = (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+      let layout = null;
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let rafId = null;
+
+      const computeLayout = () => {
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        const isMobile = W <= 900;
+
+        let imgLeft;
+        let imgTop;
+        let imgW;
+        let imgH;
+        let compactW;
+        let compactH;
+        let exitDist;
+        let enterDist;
+
+        if (isMobile) {
+          imgLeft = 0;
+          imgTop = 0;
+          imgW = W;
+          imgH = Math.min(H * 0.48, 380);
+          compactW = imgW * 0.62;
+          compactH = imgH * 0.68;
+          exitDist = W + 40;
+          enterDist = W + 40;
+        } else {
+          imgLeft = 0;
+          imgTop = 0;
+          imgH = H;
+          imgW = Math.min(W * 0.45, H * 0.83);
+          compactW = imgW * 0.56;
+          compactH = imgH * 0.42;
+          const compactLeft = imgLeft + (imgW - compactW) / 2;
+          exitDist = imgLeft + imgW + 40;
+          enterDist = W - compactLeft + 40;
+        }
+
+        const compactInsetX = (imgW - compactW) / 2;
+        const compactInsetY = (imgH - compactH) / 2;
+        const compactImgScale = Math.max(compactW / imgW, compactH / imgH) + 0.08;
+
+        block4.style.setProperty('--b4-img-left', `${imgLeft.toFixed(1)}px`);
+        block4.style.setProperty('--b4-img-top', `${imgTop.toFixed(1)}px`);
+        block4.style.setProperty('--b4-img-w', `${imgW.toFixed(1)}px`);
+        block4.style.setProperty('--b4-img-h', `${imgH.toFixed(1)}px`);
+
+        layout = {
+          compactInsetX,
+          compactInsetY,
+          compactImgScale,
+          exitDist,
+          enterDist,
+        };
+      };
+
+      const getScrollProgress = () => {
+        const rect = block4.getBoundingClientRect();
+        const scrollable = block4.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return 0;
+        return clamp01(-rect.top / scrollable);
+      };
+
+      const applyImageExpand = (frameEl, imgEl, expandT) => {
+        const insetX = lerp(layout.compactInsetX, 0, expandT);
+        const insetY = lerp(layout.compactInsetY, 0, expandT);
+        const scale = lerp(layout.compactImgScale, 1, expandT);
+
+        frameEl.style.clipPath = `inset(${insetY.toFixed(2)}px ${insetX.toFixed(2)}px ${insetY.toFixed(2)}px ${insetX.toFixed(2)}px)`;
+        imgEl.style.transform = `scale(${scale.toFixed(5)})`;
+      };
+
+      const renderBlock4 = (p) => {
+        if (!layout) computeLayout();
+
+        const timelineP = p * 0.75;
+        const slide1T = easeInOutCubic(clamp01((timelineP - 0.04) / 0.22));
+        const expand3T = easeInOutCubic(clamp01((timelineP - 0.26) / 0.19));
+        const slide2T = easeInOutCubic(clamp01((timelineP - 0.53) / 0.22));
+
+        const b2X = lerp(0, -layout.exitDist, slide1T);
+        bannerStorefront.style.transform = `translate3d(${b2X.toFixed(2)}px, 0, 0)`;
+
+        const b3X =
+          lerp(layout.enterDist, 0, slide1T) +
+          lerp(0, -layout.exitDist, slide2T);
+        bannerBistrot.style.transform = `translate3d(${b3X.toFixed(2)}px, 0, 0)`;
+        applyImageExpand(bistrotFrame, bistrotImg, expand3T);
+
+        const bistrotIn = easeOutCubic(clamp01((slide1T - 0.15) / 0.65));
+        const bistrotOut = 1 - easeOutCubic(clamp01(slide2T / 0.30));
+        const bistrotOpacity = bistrotIn * bistrotOut;
+        bistrotContent.style.opacity = bistrotOpacity.toFixed(4);
+        bistrotContent.classList.toggle(
+          'is-interactive',
+          bistrotOpacity > 0.25 && slide2T < 0.15
+        );
+      };
+
+      const tick = () => {
+        const diff = targetProgress - currentProgress;
+        if (reducedMotionQuery.matches || Math.abs(diff) < 0.0004) {
+          currentProgress = targetProgress;
+          renderBlock4(currentProgress);
+          rafId = null;
+          return;
+        }
+
+        currentProgress += diff * 0.22;
+        renderBlock4(currentProgress);
+        rafId = requestAnimationFrame(tick);
+      };
+
+      const requestTick = () => {
+        targetProgress = getScrollProgress();
+        if (rafId === null) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      const handleResize = () => {
+        computeLayout();
+        targetProgress = getScrollProgress();
+        currentProgress = targetProgress;
+        renderBlock4(currentProgress);
+      };
+
+      computeLayout();
+      targetProgress = getScrollProgress();
+      currentProgress = targetProgress;
+      renderBlock4(currentProgress);
+
+      window.addEventListener('scroll', requestTick, { passive: true });
+      window.addEventListener('resize', handleResize, { passive: true });
+    }
+  }
+}
+
+const block5 = document.querySelector('.cocktail-section');
+
+if (block5) {
+  const bannerCocktail = block5.querySelector('.cocktail-banner');
+
+  if (bannerCocktail) {
+    const cocktailFrame = bannerCocktail.querySelector('.img-frame');
+    const cocktailImg = bannerCocktail.querySelector('.banner-img');
+    const cocktailContent = bannerCocktail.querySelector('.banner-content');
+
+    if (cocktailFrame && cocktailImg && cocktailContent) {
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeInOutCubic = (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+      let layout = null;
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let rafId = null;
+
+      const computeLayout = () => {
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        const isMobile = W <= 900;
+
+        let imgLeft;
+        let imgTop;
+        let imgW;
+        let imgH;
+        let compactW;
+        let compactH;
+        let enterDist;
+
+        if (isMobile) {
+          imgLeft = 0;
+          imgTop = 0;
+          imgW = W;
+          imgH = Math.min(H * 0.48, 380);
+          compactW = imgW * 0.62;
+          compactH = imgH * 0.68;
+          enterDist = W + 40;
+        } else {
+          imgLeft = 0;
+          imgTop = 0;
+          imgH = H;
+          imgW = Math.min(W * 0.45, H * 0.83);
+          compactW = imgW * 0.56;
+          compactH = imgH * 0.42;
+          const compactLeft = imgLeft + (imgW - compactW) / 2;
+          enterDist = W - compactLeft + 40;
+        }
+
+        const compactInsetX = (imgW - compactW) / 2;
+        const compactInsetY = (imgH - compactH) / 2;
+        const compactImgScale = Math.max(compactW / imgW, compactH / imgH) + 0.08;
+
+        block5.style.setProperty('--b5-img-left', `${imgLeft.toFixed(1)}px`);
+        block5.style.setProperty('--b5-img-top', `${imgTop.toFixed(1)}px`);
+        block5.style.setProperty('--b5-img-w', `${imgW.toFixed(1)}px`);
+        block5.style.setProperty('--b5-img-h', `${imgH.toFixed(1)}px`);
+
+        layout = {
+          compactInsetX,
+          compactInsetY,
+          compactImgScale,
+          enterDist,
+        };
+      };
+
+      const getScrollProgress = () => {
+        const rect = block5.getBoundingClientRect();
+        const scrollable = block5.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return 0;
+        return clamp01(-rect.top / scrollable);
+      };
+
+      const applyImageExpand = (frameEl, imgEl, expandT) => {
+        const insetX = lerp(layout.compactInsetX, 0, expandT);
+        const insetY = lerp(layout.compactInsetY, 0, expandT);
+        const scale = lerp(layout.compactImgScale, 1, expandT);
+
+        frameEl.style.clipPath = `inset(${insetY.toFixed(2)}px ${insetX.toFixed(2)}px ${insetY.toFixed(2)}px ${insetX.toFixed(2)}px)`;
+        imgEl.style.transform = `scale(${scale.toFixed(5)})`;
+      };
+
+      const renderBlock5 = (p) => {
+        if (!layout) computeLayout();
+
+        const timelineP = 0.53 + p * 0.47;
+        const slide2T = easeInOutCubic(clamp01((timelineP - 0.53) / 0.22));
+        const expand4T = easeInOutCubic(clamp01((timelineP - 0.75) / 0.19));
+
+        const b4X = lerp(layout.enterDist, 0, slide2T);
+        bannerCocktail.style.transform = `translate3d(${b4X.toFixed(2)}px, 0, 0)`;
+        applyImageExpand(cocktailFrame, cocktailImg, expand4T);
+
+        const cocktailOpacity = easeOutCubic(clamp01((slide2T - 0.15) / 0.65));
+        cocktailContent.style.opacity = cocktailOpacity.toFixed(4);
+        cocktailContent.classList.toggle('is-interactive', cocktailOpacity > 0.25);
+      };
+
+      const tick = () => {
+        const diff = targetProgress - currentProgress;
+        if (reducedMotionQuery.matches || Math.abs(diff) < 0.0004) {
+          currentProgress = targetProgress;
+          renderBlock5(currentProgress);
+          rafId = null;
+          return;
+        }
+
+        currentProgress += diff * 0.22;
+        renderBlock5(currentProgress);
+        rafId = requestAnimationFrame(tick);
+      };
+
+      const requestTick = () => {
+        targetProgress = getScrollProgress();
+        if (rafId === null) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      const handleResize = () => {
+        computeLayout();
+        targetProgress = getScrollProgress();
+        currentProgress = targetProgress;
+        renderBlock5(currentProgress);
+      };
+
+      computeLayout();
+      targetProgress = getScrollProgress();
+      currentProgress = targetProgress;
+      renderBlock5(currentProgress);
+
+      window.addEventListener('scroll', requestTick, { passive: true });
+      window.addEventListener('resize', handleResize, { passive: true });
+    }
   }
 }

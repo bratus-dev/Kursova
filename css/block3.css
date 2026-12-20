@@ -1,4 +1,4 @@
-.scroll-animation {
+.patisserie-section {
   --b3-portrait-w: 454px;
   --b3-portrait-h: 680px;
   --b3-portrait-top: 232px;
@@ -9,7 +9,7 @@
   background-color: #181A1B;
 }
 
-.sticky-container {
+.patisserie-container {
   position: sticky;
   top: 0;
   width: 100%;
@@ -19,13 +19,13 @@
   z-index: 1;
 }
 
-.animation-layout {
+.patisserie-layout {
   position: relative;
   width: 100%;
   height: 100%;
 }
 
-.image-container {
+.patisserie-image-container {
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -33,15 +33,15 @@
   will-change: transform;
 }
 
-.image-mask {
+.patisserie-section .img-frame {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  clip-path: inset(100px 30px 0px 30px);
+  clip-path: inset(0px 0px 0px 0px);
   will-change: clip-path;
 }
 
-.main-image {
+.patisserie-section .banner-img {
   position: absolute;
   left: 50%;
   top: 0;
@@ -49,13 +49,13 @@
   width: 100%;
   height: auto;
   max-width: none;
-  transform: translate3d(-50%, calc(590px - 50%), 0) scale(1);
+  transform: translate3d(-50%, calc(50vh - 50%), 0) scale(1);
   transform-origin: center center;
   will-change: transform;
 }
 
-.text-left,
-.text-right {
+.patisserie-text-left,
+.patisserie-text-right {
   position: absolute;
   z-index: 3;
   opacity: 0;
@@ -63,12 +63,12 @@
   will-change: transform, opacity;
 }
 
-.text-left.is-interactive,
-.text-right.is-interactive {
+.patisserie-text-left.is-interactive,
+.patisserie-text-right.is-interactive {
   pointer-events: auto;
 }
 
-.text-left {
+.patisserie-text-left {
   right: calc(50% + var(--b3-portrait-w) / 2 + 102px);
   top: calc(var(--b3-portrait-top) + var(--b3-portrait-h) * 0.5);
   width: min(350px, calc(50% - var(--b3-portrait-w) / 2 - 122px));
@@ -76,7 +76,7 @@
   transform: translate3d(0, calc(-50% + 38px), 0);
 }
 
-.section-title {
+.patisserie-section .section-title {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 400;
   font-size: clamp(28px, 2.3vw, 44px);
@@ -87,7 +87,7 @@
   margin-bottom: 35px;
 }
 
-.description {
+.patisserie-section .section-description {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 400;
   font-size: clamp(13px, 0.85vw, 16px);
@@ -95,7 +95,7 @@
   color: rgba(230, 228, 225, 0.86);
 }
 
-.text-right {
+.patisserie-text-right {
   left: calc(50% + var(--b3-portrait-w) / 2 + 102px);
   bottom: calc(var(--b3-portrait-bottom) + 6px);
   width: min(320px, calc(50% - var(--b3-portrait-w) / 2 - 122px));
@@ -103,11 +103,11 @@
   transform: translate3d(0, 38px, 0);
 }
 
-.short-description {
-  margin-bottom: 22px;
+.patisserie-section .section-description--short {
+  margin-bottom: 25px;
 }
 
-.section-button {
+.patisserie-section .section-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -126,7 +126,7 @@
   cursor: pointer;
 }
 
-.button-text {
+.patisserie-section .btn-text {
   display: block;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 400;
@@ -134,19 +134,19 @@
   transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
 }
 
-.button-arrow {
+.patisserie-section .btn-arrow {
   display: block;
   width: 50px;
   height: 50px;
 }
 
-.arrow-right {
+.patisserie-section .btn-arrow--right {
   margin: -17px -13px;
   transform: translateX(0);
   transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
 }
 
-.arrow-left {
+.patisserie-section .btn-arrow--left {
   position: absolute;
   left: -13px;
   top: 4px;
@@ -155,17 +155,17 @@
   transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0s;
 }
 
-.section-button:hover .arrow-right {
+.patisserie-section .section-btn:hover .btn-arrow--right {
   transform: translateX(50px);
   transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0s;
 }
 
-.section-button:hover .button-text {
+.patisserie-section .section-btn:hover .btn-text {
   transform: translateX(34px);
   transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
 }
 
-.section-button:hover .arrow-left {
+.patisserie-section .section-btn:hover .btn-arrow--left {
   transform: translateX(0);
   transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
 }
@@ -185,7 +185,7 @@
 }
 
 @media (max-width: 900px) {
-  .text-left {
+  .patisserie-text-left {
     left: 24px;
     right: 24px;
     top: 112px;
@@ -194,11 +194,11 @@
     transform: translate3d(0, 24px, 0);
   }
 
-  .section-title {
+  .patisserie-section .section-title {
     margin-bottom: 10px;
   }
 
-  .text-right {
+  .patisserie-text-right {
     left: 24px;
     right: 24px;
     bottom: 28px;
@@ -207,7 +207,7 @@
     transform: translate3d(0, 24px, 0);
   }
 
-  .short-description {
+  .patisserie-section .section-description--short {
     margin-bottom: 14px;
   }
 }
