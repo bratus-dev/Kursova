@@ -10,8 +10,150 @@ body {
   background-color: #1A1C1D;
 }
 
+.spacer {
+  width: 100%;
+  height: 46px;
+  background-color: #1A1C1D;
+}
+
+.img-frame {
+  position: absolute;
+  overflow: hidden;
+}
+
+.banner-img {
+  display: block;
+  width: 100%;
+  will-change: transform;
+}
+
+.banner-item {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.banner-item .banner-img {
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+}
+
+.banner-content {
+  position: absolute;
+  top: 400px;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.banner-content.is-interactive {
+  pointer-events: auto;
+}
+
+.section-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(28px, 2.3vw, 44px);
+  line-height: 1.14;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #E6E4E1;
+  margin-bottom: 35px;
+}
+
+.section-description {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(13px, 0.85vw, 16px);
+  line-height: 1.6;
+  color: rgba(230, 228, 225, 0.86);
+}
+
+.banner-content .section-description {
+  margin-bottom: 35px;
+}
+
+.section-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: transparent;
+  color: #E6E4E1;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  border: none;
+  border-bottom: 1.5px solid #E6E4E1;
+  padding: 4px 0 8px 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.btn-text {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  transform: translateX(0);
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+}
+
+.btn-arrow {
+  display: block;
+  width: 50px;
+  height: 50px;
+}
+
+.btn-arrow--right {
+  margin: -17px -13px;
+  transform: translateX(0);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+}
+
+.btn-arrow--left {
+  position: absolute;
+  left: -13px;
+  top: 4px;
+  margin-top: -17px;
+  transform: translateX(-50px);
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0s;
+}
+
+.section-btn:hover .btn-arrow--right,
+.purchase-btn:hover .btn-arrow--right {
+  transform: translateX(50px);
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0s;
+}
+
+.section-btn:hover .btn-text,
+.purchase-btn:hover .btn-text {
+  transform: translateX(34px);
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+}
+
+.section-btn:hover .btn-arrow--left,
+.purchase-btn:hover .btn-arrow--left {
+  transform: translateX(0);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+}
+
 .test-section {
   width: 100%;
   height: 720px;
   background-color: #1A1C1D;
+}
+
+@media (max-width: 900px) {
+  .section-title {
+    margin-bottom: 14px;
+  }
+
+  .banner-content .section-description {
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
 }

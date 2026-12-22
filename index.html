@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="css/block3.css">
     <link rel="stylesheet" href="css/block4.css">
     <link rel="stylesheet" href="css/block5.css">
+    <link rel="stylesheet" href="css/block6.css">
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -25,7 +26,9 @@
       </div>
     </header>
     <section class="hero-section">
-      <img src="assets/hero.webp" alt="Velluto" class="hero-img">
+      <div class="hero-media">
+        <img src="assets/hero.webp" alt="Velluto" class="hero-img">
+      </div>
       <h1 class="hero-title">Discover the<br>magic of the<br>christmas<br>with VELLUTO</h1>
       <button class="hero-btn">
         <img src="assets/button-arrow.svg" alt="" class="btn-arrow btn-arrow--left">
@@ -36,16 +39,16 @@
     <div class="spacer"></div>
     <section class="intro-section">
       <p class="intro-text">
-        <span class="intro-line"><span class="intro-line-inner">In the heart of the</span></span>
-        <span class="intro-line"><span class="intro-line-inner">city, with the city in</span></span>
-        <span class="intro-line"><span class="intro-line-inner">our heart since 1928.</span></span>
+        <span class="animated-line"><span class="line-text">In the heart of the</span></span>
+        <span class="animated-line"><span class="line-text">city, with the city in</span></span>
+        <span class="animated-line"><span class="line-text">our heart since 1928.</span></span>
       </p>
     </section>
     <div class="spacer"></div>
     <section class="origin-section">
       <p class="origin-text">
-        <span class="origin-line"><span class="origin-line-text">FROM FLORENCE,</span></span>
-        <span class="origin-line"><span class="origin-line-text">WITH LOVE</span></span>
+        <span class="animated-line"><span class="line-text">FROM FLORENCE,</span></span>
+        <span class="animated-line"><span class="line-text">WITH LOVE</span></span>
       </p>
     </section>
     <section class="gallery-section">
@@ -82,12 +85,12 @@
             </button>
           </div>
         </div>
-        <div class="curtain" aria-hidden="true"></div>
+        <div class="patisserie-curtain" aria-hidden="true"></div>
       </div>
     </section>
     <section class="bistrot-section" aria-label="Bistrot showcase">
       <div class="bistrot-container">
-        <div class="bistrot-stage">
+        <div class="bistrot-layout">
           <div class="banner-item storefront-banner">
             <div class="img-frame">
               <img src="assets/banner2.jpg" alt="Velluto storefront and espresso bar" class="banner-img">
@@ -100,7 +103,7 @@
             <div class="banner-content">
               <h2 class="section-title">BISTROT</h2>
               <p class="section-description">Rooted in the heart of Florence, VELLUTO's Bistrot brings the art of Italian dining to life, blending timeless traditions with a contemporary touch. Every dish is thoughtfully crafted, celebrating the richness of authentic flavors and the beauty of fine ingredients. From leisurely lunches to intimate dinners, each moment invites you to experience the essence of Italian cuisine.</p>
-              <button class="action-btn" type="button">
+              <button class="section-btn" type="button">
                 <img src="assets/button-arrow.svg" alt="" class="btn-arrow btn-arrow--left">
                 <span class="btn-text">DISCOVER MORE</span>
                 <img src="assets/button-arrow.svg" alt="" class="btn-arrow btn-arrow--right">
@@ -112,7 +115,7 @@
     </section>
     <section class="cocktail-section" aria-label="Cocktail Bar showcase">
       <div class="cocktail-container">
-        <div class="cocktail-stage">
+        <div class="cocktail-layout">
           <div class="banner-item cocktail-banner">
             <div class="img-frame">
               <img src="assets/banner4.jpg" alt="Velluto Cocktail Bar signature drink" class="banner-img">
@@ -126,6 +129,25 @@
                 <img src="assets/button-arrow.svg" alt="" class="btn-arrow btn-arrow--right">
               </button>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="spacer"></div>
+    <section class="florence-section" aria-label="In the Heart of Florence">
+      <div class="florence-container">
+        <div class="florence-layout">
+          <div class="img-frame">
+            <img src="assets/banner6.jpg" alt="Historic square in Florence" class="banner-img">
+          </div>
+          <div class="banner-content">
+            <h2 class="section-title">IN THE HEART OF FLORENCE</h2>
+            <p class="section-description">Since 1928, VELLUTO has been part of Florence's timeless charm. Rooted in Italian tradition, our Bistrot celebrates the pleasure of fine cuisine, while our Patisserie brings together craftsmanship and creativity. A place where authentic flavors, warm hospitality, and the spirit of Florence meet.</p>
+            <button class="section-btn" type="button">
+              <img src="assets/button-arrow.svg" alt="" class="btn-arrow btn-arrow--left">
+              <span class="btn-text">DISCOVER MORE</span>
+              <img src="assets/button-arrow.svg" alt="" class="btn-arrow btn-arrow--right">
+            </button>
           </div>
         </div>
       </div>

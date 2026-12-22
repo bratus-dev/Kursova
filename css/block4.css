@@ -20,17 +20,10 @@
   z-index: 1;
 }
 
-.bistrot-stage {
+.bistrot-layout {
   position: relative;
   width: 100%;
   height: 100%;
-}
-
-.bistrot-section .banner-item {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  will-change: transform;
 }
 
 .bistrot-section .storefront-banner {
@@ -43,22 +36,11 @@
 }
 
 .bistrot-section .img-frame {
-  position: absolute;
   left: var(--b4-img-left);
   top: var(--b4-img-top);
   width: var(--b4-img-w);
   height: var(--b4-img-h);
-  overflow: hidden;
   will-change: clip-path;
-}
-
-.bistrot-section .banner-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform-origin: center center;
-  will-change: transform;
 }
 
 .bistrot-section .storefront-banner .banner-img {
@@ -70,102 +52,9 @@
 }
 
 .bistrot-section .banner-content {
-  position: absolute;
   left: calc(var(--b4-img-left) + var(--b4-img-w) + 100px);
-  top: calc(var(--b4-img-top) + var(--b4-img-h) * 0.5);
   width: min(540px, calc(100% - var(--b4-img-left) - var(--b4-img-w) - 130px));
-  text-align: left;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate3d(0, -50%, 0);
   will-change: opacity;
-}
-
-.bistrot-section .banner-content.is-interactive {
-  pointer-events: auto;
-}
-
-.bistrot-section .section-title {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 400;
-  font-size: clamp(28px, 2.3vw, 44px);
-  line-height: 1.14;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #E6E4E1;
-  margin-bottom: 35px;
-}
-
-.bistrot-section .section-description {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 400;
-  font-size: clamp(13px, 0.85vw, 16px);
-  line-height: 1.6;
-  color: rgba(230, 228, 225, 0.86);
-  margin-bottom: 35px;
-}
-
-.bistrot-section .action-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background-color: transparent;
-  color: #E6E4E1;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 400;
-  font-size: 15px;
-  letter-spacing: 0.05em;
-  line-height: 1;
-  border: none;
-  border-bottom: 1.5px solid #E6E4E1;
-  padding: 4px 0 8px 0;
-  overflow: hidden;
-  cursor: pointer;
-}
-
-.bistrot-section .btn-text {
-  display: block;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 400;
-  transform: translateX(0);
-  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
-}
-
-.bistrot-section .btn-arrow {
-  display: block;
-  width: 50px;
-  height: 50px;
-}
-
-.bistrot-section .btn-arrow--right {
-  margin: -17px -13px;
-  transform: translateX(0);
-  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
-}
-
-.bistrot-section .btn-arrow--left {
-  position: absolute;
-  left: -13px;
-  top: 4px;
-  margin-top: -17px;
-  transform: translateX(-50px);
-  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0s;
-}
-
-.bistrot-section .action-btn:hover .btn-arrow--right {
-  transform: translateX(50px);
-  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0s;
-}
-
-.bistrot-section .action-btn:hover .btn-text {
-  transform: translateX(34px);
-  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
-}
-
-.bistrot-section .action-btn:hover .btn-arrow--left {
-  transform: translateX(0);
-  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
 }
 
 @media (max-width: 900px) {
@@ -179,14 +68,5 @@
     top: calc(var(--b4-img-top) + var(--b4-img-h) + 24px);
     width: auto;
     transform: none;
-  }
-
-  .bistrot-section .section-title {
-    margin-bottom: 14px;
-  }
-
-  .bistrot-section .section-description {
-    margin-bottom: 18px;
-    line-height: 1.5;
   }
 }
