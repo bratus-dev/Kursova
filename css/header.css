@@ -47,8 +47,8 @@
 .logo {
   position: absolute;
   left: 50%;
-  top: 50%;
-  transform: translate(-50%, -56px);
+  top: 15px;
+  transform: translateX(-50%);
   display: block;
 }
 
