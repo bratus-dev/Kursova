@@ -56,8 +56,8 @@
 
 
 .bistrot-section .banner-content {
-  left: calc(var(--b4-img-left) + var(--b4-img-w) + 100px);
-  width: min(540px, calc(100% - var(--b4-img-left) - var(--b4-img-w) - 130px));
+  left: calc(var(--b4-img-left) + var(--b4-img-w) + var(--split-gap));
+  width: min(540px, calc(100% - var(--b4-img-left) - var(--b4-img-w) - var(--split-gap) - 30px));
   will-change: opacity;
 }
 
@@ -80,16 +80,75 @@
 
 
 
-@media (max-width: 900px) {
-  .bistrot-section .storefront-banner .img-frame {
-    height: 100vh;
+@media (max-width: 799px), (max-height: 559px), (prefers-reduced-motion: reduce) {
+  .bistrot-section {
+    height: auto;
+  }
+
+  .bistrot-container {
+    position: relative;
+    top: auto;
+    overflow: visible;
+    height: auto;
+  }
+
+  .bistrot-layout {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(40px, 7vw, 64px);
+    height: auto;
+    padding: clamp(32px, 6vw, 56px) 0;
+  }
+
+  .bistrot-section .banner-item {
+    position: static;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(24px, 4vw, 36px);
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .bistrot-section .img-frame {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(calc(100% - var(--gutter-x) * 2), 560px);
+    height: auto;
+    max-height: min(68vh, 580px);
+    max-height: min(68svh, 580px);
+    aspect-ratio: 4 / 5;
+    clip-path: none;
+  }
+
+  .bistrot-section .storefront-banner .banner-img {
+    object-position: center 52%;
+    transform: none;
+  }
+
+  .bistrot-section .bistrot-banner .banner-img {
+    object-position: center 56%;
+    transform: none;
   }
 
   .bistrot-section .banner-content {
-    top: calc(var(--b4-img-top) + var(--b4-img-h) + 24px);
-    right: 20px;
-    left: 20px;
-    width: auto;
+    position: static;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: min(calc(100% - var(--gutter-x) * 2), 560px);
+    opacity: 1;
+    pointer-events: auto;
     transform: none;
+  }
+}
+
+@media (max-height: 559px) {
+  .bistrot-section .img-frame {
+    width: min(calc(100% - var(--gutter-x) * 2), 320px);
+    max-height: 82svh;
+    aspect-ratio: 1 / 1;
   }
 }

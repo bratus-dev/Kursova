@@ -58,8 +58,8 @@
 
 
 .cocktail-section .banner-content {
-  left: calc(var(--b5-img-left) + var(--b5-img-w) + 100px);
-  width: min(540px, calc(100% - var(--b5-img-left) - var(--b5-img-w) - 130px));
+  left: calc(var(--b5-img-left) + var(--b5-img-w) + var(--split-gap));
+  width: min(540px, calc(100% - var(--b5-img-left) - var(--b5-img-w) - var(--split-gap) - 30px));
   will-change: opacity;
 }
 
@@ -82,12 +82,75 @@
 
 
 
-@media (max-width: 900px) {
-  .cocktail-section .banner-content {
-    top: calc(var(--b5-img-top) + var(--b5-img-h) + 24px);
-    right: 20px;
-    left: 20px;
-    width: auto;
+@media (max-width: 799px), (max-height: 559px), (prefers-reduced-motion: reduce) {
+  .cocktail-section {
+    height: auto;
+    margin-top: 0;
+    background: var(--bg-secondary);
+    pointer-events: auto;
+  }
+
+  .cocktail-container {
+    position: relative;
+    top: auto;
+    overflow: visible;
+    height: auto;
+    background-color: var(--bg-secondary);
+    pointer-events: auto;
+  }
+
+  .cocktail-layout {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 0 0 clamp(40px, 7vw, 64px);
+    pointer-events: auto;
+  }
+
+  .cocktail-section .banner-item {
+    position: static;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(24px, 4vw, 36px);
+    pointer-events: auto;
     transform: none;
+  }
+
+  .cocktail-section .img-frame {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(calc(100% - var(--gutter-x) * 2), 560px);
+    height: auto;
+    max-height: min(68vh, 580px);
+    max-height: min(68svh, 580px);
+    aspect-ratio: 4 / 5;
+    clip-path: none;
+  }
+
+  .cocktail-section .cocktail-banner .banner-img {
+    object-position: center 52%;
+    transform: none;
+  }
+
+  .cocktail-section .banner-content {
+    position: static;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: min(calc(100% - var(--gutter-x) * 2), 560px);
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+}
+
+@media (max-height: 559px) {
+  .cocktail-section .img-frame {
+    width: min(calc(100% - var(--gutter-x) * 2), 320px);
+    max-height: 82svh;
+    aspect-ratio: 1 / 1;
   }
 }

@@ -1,10 +1,18 @@
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const coarsePointerQuery = window.matchMedia('(pointer: coarse)');
+const patisserieStackedQuery = window.matchMedia('(max-width: 959px), (max-height: 559px)');
+const splitStackedQuery = window.matchMedia('(max-width: 799px), (max-height: 559px)');
 
 const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
 const lerp = (a, b, t) => a + (b - a) * t;
 const easeInOutCubic = (t) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+const getViewportRevealProgress = (el) => {
+  const rect = el.getBoundingClientRect();
+  const vh = window.innerHeight || 1;
+  return clamp01((vh - rect.top) / (vh + rect.height));
+};
 
 
 
@@ -218,8 +226,10 @@ function initHeroSection() {
   const heroImg = heroMedia && heroMedia.querySelector('.hero-img');
 
   if (heroSection && heroMedia && heroImg) {
-    const SCALE = 1.16;
-    const MAX_OFFSET_RATIO = 0.075;
+    const DESKTOP_SCALE = 1.16;
+    const DESKTOP_MAX_OFFSET_RATIO = 0.075;
+    const COMPACT_SCALE = 1.07;
+    const COMPACT_MAX_OFFSET_RATIO = 0.035;
 
     let layout = null;
     let targetProgress = 0;
@@ -227,15 +237,21 @@ function initHeroSection() {
     let rafId = null;
 
     const computeLayout = () => {
+      const isCompact = splitStackedQuery.matches || coarsePointerQuery.matches;
+      const scale = isCompact ? COMPACT_SCALE : DESKTOP_SCALE;
+      const maxOffsetRatio = isCompact
+        ? COMPACT_MAX_OFFSET_RATIO
+        : DESKTOP_MAX_OFFSET_RATIO;
       const rect = heroSection.getBoundingClientRect();
       const heroHeight = heroMedia.offsetHeight;
       const heroTopDoc = rect.top + window.scrollY;
       const totalTravel = Math.max(heroTopDoc + heroHeight, 1);
-      const maxOffset = heroHeight * MAX_OFFSET_RATIO;
+      const maxOffset = heroHeight * maxOffsetRatio;
 
       layout = {
         totalTravel,
         maxOffset,
+        scale,
       };
     };
 
@@ -253,7 +269,7 @@ function initHeroSection() {
       }
 
       const y = lerp(-layout.maxOffset, layout.maxOffset, p);
-      heroImg.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${SCALE})`;
+      heroImg.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${layout.scale})`;
     };
 
     const tick = () => {
@@ -278,6 +294,10 @@ function initHeroSection() {
     };
 
     const handleResize = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
       computeLayout();
       targetProgress = getScrollProgress();
       currentProgress = targetProgress;
@@ -291,6 +311,10 @@ function initHeroSection() {
 
     if (!heroImg.complete) {
       heroImg.addEventListener('load', handleResize, { once: true });
+    }
+
+    if (reducedMotionQuery.addEventListener) {
+      reducedMotionQuery.addEventListener('change', handleResize);
     }
 
     window.addEventListener('scroll', requestTick, { passive: true });
@@ -339,7 +363,12 @@ function initTextRevealSections() {
       { threshold: [0, 0.3] }
     );
 
-    animatedSections.forEach((section) => observer.observe(section));
+    animatedSections.forEach((section) => {
+      if (reducedMotionQuery.matches) {
+        section.classList.add('is-visible');
+      }
+      observer.observe(section);
+    });
   }
 }
 
@@ -404,10 +433,32 @@ function initPatisserieSection() {
       let currentProgress = 0;
       let rafId = null;
 
+      const clearDesktopStyles = () => {
+        mediaClip.style.clipPath = '';
+        img.style.transform = '';
+        leftText.style.opacity = '';
+        leftText.style.transform = '';
+        rightText.style.opacity = '';
+        rightText.style.transform = '';
+        block3.style.removeProperty('--b3-portrait-w');
+        block3.style.removeProperty('--b3-portrait-h');
+        block3.style.removeProperty('--b3-portrait-top');
+        block3.style.removeProperty('--b3-portrait-bottom');
+      };
+
       const computeLayout = () => {
+        const isStacked = patisserieStackedQuery.matches;
+
+        if (isStacked) {
+          clearDesktopStyles();
+          leftText.classList.add('is-interactive');
+          rightText.classList.add('is-interactive');
+          layout = { isStacked: true };
+          return;
+        }
+
         const W = window.innerWidth;
         const H = window.innerHeight;
-        const isMobile = W <= 900;
         const headerH = Math.min(100, Math.round(H * 0.12));
         const availH = Math.max(H - headerH, 240);
 
@@ -417,21 +468,10 @@ function initPatisserieSection() {
         const W0 = Math.max(W - side0 * 2, 100);
         const H0 = Math.max(H - top0 - bottom0, 100);
 
-        let targetH;
-        let targetW;
-        let top1;
-
-        if (isMobile) {
-          targetH = Math.min(availH * 0.42, 380);
-          targetW = Math.min(targetH * IMAGE_ASPECT, W * 0.62);
-          targetH = targetW / IMAGE_ASPECT;
-          top1 = headerH + (availH - targetH) * 0.52;
-        } else {
-          targetH = Math.min(availH * 0.72, 680);
-          targetW = Math.min(targetH * IMAGE_ASPECT, W * 0.28);
-          targetH = targetW / IMAGE_ASPECT;
-          top1 = headerH + (availH - targetH) * 0.44;
-        }
+        let targetH = Math.min(availH * 0.72, 680);
+        const targetW = Math.min(targetH * IMAGE_ASPECT, W * 0.28);
+        targetH = targetW / IMAGE_ASPECT;
+        const top1 = headerH + (availH - targetH) * 0.44;
 
         const bottom1 = Math.max(H - top1 - targetH, 0);
         const side1 = Math.max((W - targetW) / 2, 0);
@@ -447,8 +487,8 @@ function initPatisserieSection() {
         block3.style.setProperty('--b3-portrait-bottom', `${bottom1.toFixed(1)}px`);
 
         layout = {
+          isStacked: false,
           H,
-          isMobile,
           top0,
           side0,
           bottom0,
@@ -462,6 +502,7 @@ function initPatisserieSection() {
       };
 
       const getScrollProgress = () => {
+        if (layout && layout.isStacked) return 0;
         const rect = block3.getBoundingClientRect();
         const scrollable = block3.offsetHeight - window.innerHeight;
         if (scrollable <= 0) return 0;
@@ -470,9 +511,20 @@ function initPatisserieSection() {
 
       const renderBlock3 = (p) => {
         if (!layout) computeLayout();
+
+        if (layout.isStacked) {
+          if (reducedMotionQuery.matches) {
+            img.style.transform = '';
+            return;
+          }
+          const s = lerp(1.08, 1.0, easeOutCubic(getViewportRevealProgress(mediaClip)));
+          img.style.transform = `scale(${s.toFixed(4)})`;
+          return;
+        }
+
+        const effectiveP = reducedMotionQuery.matches ? 1 : p;
         const {
           H,
-          isMobile,
           top0,
           side0,
           bottom0,
@@ -484,14 +536,14 @@ function initPatisserieSection() {
           scale1,
         } = layout;
 
-        const imgT = easeInOutCubic(clamp01((p - 0.06) / 0.44));
+        const imgT = easeInOutCubic(clamp01((effectiveP - 0.06) / 0.44));
         const curTop = lerp(top0, top1, imgT);
         const curSide = lerp(side0, side1, imgT);
         const curBottom = lerp(bottom0, bottom1, imgT);
         const curScale = lerp(scale0, scale1, imgT);
 
-        const leftT = easeOutCubic(clamp01((p - 0.36) / 0.24));
-        const rightT = easeOutCubic(clamp01((p - 0.42) / 0.24));
+        const leftT = easeOutCubic(clamp01((effectiveP - 0.36) / 0.24));
+        const rightT = easeOutCubic(clamp01((effectiveP - 0.42) / 0.24));
 
         mediaClip.style.clipPath = `inset(${curTop.toFixed(2)}px ${curSide.toFixed(2)}px ${curBottom.toFixed(2)}px ${curSide.toFixed(2)}px)`;
 
@@ -499,13 +551,11 @@ function initPatisserieSection() {
         const framingOffsetY = lerp(0, targetH * 0.035, imgT);
         img.style.transform = `translate3d(-50%, calc(${(clipCenterY + framingOffsetY).toFixed(2)}px - 50%), 0) scale(${curScale.toFixed(5)})`;
 
-        const revealOffset = isMobile ? 24 : 38;
+        const revealOffset = 38;
 
         const leftY = (1 - leftT) * revealOffset;
         leftText.style.opacity = leftT.toFixed(4);
-        leftText.style.transform = isMobile
-          ? `translate3d(0, ${leftY.toFixed(2)}px, 0)`
-          : `translate3d(0, calc(-50% + ${leftY.toFixed(2)}px), 0)`;
+        leftText.style.transform = `translate3d(0, calc(-50% + ${leftY.toFixed(2)}px), 0)`;
         leftText.classList.toggle('is-interactive', leftT > 0.25);
 
         const rightY = (1 - rightT) * revealOffset;
@@ -515,6 +565,12 @@ function initPatisserieSection() {
       };
 
       const tick = () => {
+        if (layout && layout.isStacked) {
+          renderBlock3(0);
+          rafId = null;
+          return;
+        }
+
         const diff = targetProgress - currentProgress;
         if (reducedMotionQuery.matches || Math.abs(diff) < 0.0004) {
           currentProgress = targetProgress;
@@ -529,6 +585,16 @@ function initPatisserieSection() {
       };
 
       const requestTick = () => {
+        if (layout && layout.isStacked) {
+          if (rafId === null) {
+            rafId = requestAnimationFrame(() => {
+              rafId = null;
+              renderBlock3(0);
+            });
+          }
+          return;
+        }
+
         targetProgress = getScrollProgress();
         if (rafId === null) {
           rafId = requestAnimationFrame(tick);
@@ -536,6 +602,10 @@ function initPatisserieSection() {
       };
 
       const handleResize = () => {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
         computeLayout();
         targetProgress = getScrollProgress();
         currentProgress = targetProgress;
@@ -546,6 +616,10 @@ function initPatisserieSection() {
       targetProgress = getScrollProgress();
       currentProgress = targetProgress;
       renderBlock3(currentProgress);
+
+      if (reducedMotionQuery.addEventListener) {
+        reducedMotionQuery.addEventListener('change', handleResize);
+      }
 
       window.addEventListener('scroll', requestTick, { passive: true });
       window.addEventListener('resize', handleResize, { passive: true });
@@ -563,6 +637,8 @@ function initBistrotSection() {
     const bannerBistrot = block4.querySelector('.bistrot-banner');
 
     if (bannerStorefront && bannerBistrot) {
+      const storefrontFrame = bannerStorefront.querySelector('.img-frame');
+      const storefrontImg = bannerStorefront.querySelector('.banner-img');
       const bistrotFrame = bannerBistrot.querySelector('.img-frame');
       const bistrotImg = bannerBistrot.querySelector('.banner-img');
       const bistrotContent = bannerBistrot.querySelector('.banner-content');
@@ -573,40 +649,46 @@ function initBistrotSection() {
         let currentProgress = 0;
         let rafId = null;
 
+        const clearDesktopStyles = () => {
+          bannerStorefront.style.transform = '';
+          bannerBistrot.style.transform = '';
+          bistrotFrame.style.clipPath = '';
+          bistrotImg.style.transform = '';
+          if (storefrontImg) {
+            storefrontImg.style.transform = '';
+          }
+          bistrotContent.style.opacity = '';
+          block4.style.removeProperty('--b4-img-left');
+          block4.style.removeProperty('--b4-img-top');
+          block4.style.removeProperty('--b4-img-w');
+          block4.style.removeProperty('--b4-img-h');
+        };
+
         const computeLayout = () => {
+          const isStacked = splitStackedQuery.matches || reducedMotionQuery.matches;
+
+          if (isStacked) {
+            clearDesktopStyles();
+            bistrotContent.classList.add('is-interactive');
+            layout = { isStacked: true };
+            return;
+          }
+
+          if (storefrontImg) {
+            storefrontImg.style.transform = '';
+          }
+
           const W = window.innerWidth;
           const H = window.innerHeight;
-          const isMobile = W <= 900;
-
-          let imgLeft;
-          let imgTop;
-          let imgW;
-          let imgH;
-          let compactW;
-          let compactH;
-          let exitDist;
-          let enterDist;
-
-          if (isMobile) {
-            imgLeft = 0;
-            imgTop = 0;
-            imgW = W;
-            imgH = Math.min(H * 0.48, 380);
-            compactW = imgW * 0.62;
-            compactH = imgH * 0.68;
-            exitDist = W + 40;
-            enterDist = W + 40;
-          } else {
-            imgLeft = 0;
-            imgTop = 0;
-            imgH = H;
-            imgW = Math.min(W * 0.45, H * 0.83);
-            compactW = imgW * 0.56;
-            compactH = imgH * 0.42;
-            const compactLeft = imgLeft + (imgW - compactW) / 2;
-            exitDist = imgLeft + imgW + 40;
-            enterDist = W - compactLeft + 40;
-          }
+          const imgLeft = 0;
+          const imgTop = 0;
+          const imgH = H;
+          const imgW = Math.min(W * 0.45, H * 0.83);
+          const compactW = imgW * 0.56;
+          const compactH = imgH * 0.42;
+          const compactLeft = imgLeft + (imgW - compactW) / 2;
+          const exitDist = imgLeft + imgW + 40;
+          const enterDist = W - compactLeft + 40;
 
           const compactInsetX = (imgW - compactW) / 2;
           const compactInsetY = (imgH - compactH) / 2;
@@ -618,6 +700,7 @@ function initBistrotSection() {
           block4.style.setProperty('--b4-img-h', `${imgH.toFixed(1)}px`);
 
           layout = {
+            isStacked: false,
             compactInsetX,
             compactInsetY,
             compactImgScale,
@@ -627,6 +710,7 @@ function initBistrotSection() {
         };
 
         const getScrollProgress = () => {
+          if (layout && layout.isStacked) return 0;
           const rect = block4.getBoundingClientRect();
           const scrollable = block4.offsetHeight - window.innerHeight;
           if (scrollable <= 0) return 0;
@@ -644,6 +728,29 @@ function initBistrotSection() {
 
         const renderBlock4 = (p) => {
           if (!layout) computeLayout();
+
+          if (layout.isStacked) {
+            if (reducedMotionQuery.matches) {
+              if (storefrontImg) storefrontImg.style.transform = '';
+              bistrotImg.style.transform = '';
+              return;
+            }
+            if (storefrontFrame && storefrontImg) {
+              const s1 = lerp(
+                1.08,
+                1.0,
+                easeOutCubic(getViewportRevealProgress(storefrontFrame))
+              );
+              storefrontImg.style.transform = `scale(${s1.toFixed(4)})`;
+            }
+            const s2 = lerp(
+              1.08,
+              1.0,
+              easeOutCubic(getViewportRevealProgress(bistrotFrame))
+            );
+            bistrotImg.style.transform = `scale(${s2.toFixed(4)})`;
+            return;
+          }
 
           const timelineP = p * 0.75;
           const slide1T = easeInOutCubic(clamp01((timelineP - 0.04) / 0.22));
@@ -670,6 +777,12 @@ function initBistrotSection() {
         };
 
         const tick = () => {
+          if (layout && layout.isStacked) {
+            renderBlock4(0);
+            rafId = null;
+            return;
+          }
+
           const diff = targetProgress - currentProgress;
           if (reducedMotionQuery.matches || Math.abs(diff) < 0.0004) {
             currentProgress = targetProgress;
@@ -684,6 +797,16 @@ function initBistrotSection() {
         };
 
         const requestTick = () => {
+          if (layout && layout.isStacked) {
+            if (rafId === null) {
+              rafId = requestAnimationFrame(() => {
+                rafId = null;
+                renderBlock4(0);
+              });
+            }
+            return;
+          }
+
           targetProgress = getScrollProgress();
           if (rafId === null) {
             rafId = requestAnimationFrame(tick);
@@ -691,6 +814,10 @@ function initBistrotSection() {
         };
 
         const handleResize = () => {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
           computeLayout();
           targetProgress = getScrollProgress();
           currentProgress = targetProgress;
@@ -701,6 +828,10 @@ function initBistrotSection() {
         targetProgress = getScrollProgress();
         currentProgress = targetProgress;
         renderBlock4(currentProgress);
+
+        if (reducedMotionQuery.addEventListener) {
+          reducedMotionQuery.addEventListener('change', handleResize);
+        }
 
         window.addEventListener('scroll', requestTick, { passive: true });
         window.addEventListener('resize', handleResize, { passive: true });
@@ -728,37 +859,37 @@ function initCocktailSection() {
         let currentProgress = 0;
         let rafId = null;
 
+        const clearDesktopStyles = () => {
+          bannerCocktail.style.transform = '';
+          cocktailFrame.style.clipPath = '';
+          cocktailImg.style.transform = '';
+          cocktailContent.style.opacity = '';
+          block5.style.removeProperty('--b5-img-left');
+          block5.style.removeProperty('--b5-img-top');
+          block5.style.removeProperty('--b5-img-w');
+          block5.style.removeProperty('--b5-img-h');
+        };
+
         const computeLayout = () => {
+          const isStacked = splitStackedQuery.matches || reducedMotionQuery.matches;
+
+          if (isStacked) {
+            clearDesktopStyles();
+            cocktailContent.classList.add('is-interactive');
+            layout = { isStacked: true };
+            return;
+          }
+
           const W = window.innerWidth;
           const H = window.innerHeight;
-          const isMobile = W <= 900;
-
-          let imgLeft;
-          let imgTop;
-          let imgW;
-          let imgH;
-          let compactW;
-          let compactH;
-          let enterDist;
-
-          if (isMobile) {
-            imgLeft = 0;
-            imgTop = 0;
-            imgW = W;
-            imgH = Math.min(H * 0.48, 380);
-            compactW = imgW * 0.62;
-            compactH = imgH * 0.68;
-            enterDist = W + 40;
-          } else {
-            imgLeft = 0;
-            imgTop = 0;
-            imgH = H;
-            imgW = Math.min(W * 0.45, H * 0.83);
-            compactW = imgW * 0.56;
-            compactH = imgH * 0.42;
-            const compactLeft = imgLeft + (imgW - compactW) / 2;
-            enterDist = W - compactLeft + 40;
-          }
+          const imgLeft = 0;
+          const imgTop = 0;
+          const imgH = H;
+          const imgW = Math.min(W * 0.45, H * 0.83);
+          const compactW = imgW * 0.56;
+          const compactH = imgH * 0.42;
+          const compactLeft = imgLeft + (imgW - compactW) / 2;
+          const enterDist = W - compactLeft + 40;
 
           const compactInsetX = (imgW - compactW) / 2;
           const compactInsetY = (imgH - compactH) / 2;
@@ -770,6 +901,7 @@ function initCocktailSection() {
           block5.style.setProperty('--b5-img-h', `${imgH.toFixed(1)}px`);
 
           layout = {
+            isStacked: false,
             compactInsetX,
             compactInsetY,
             compactImgScale,
@@ -778,6 +910,7 @@ function initCocktailSection() {
         };
 
         const getScrollProgress = () => {
+          if (layout && layout.isStacked) return 0;
           const rect = block5.getBoundingClientRect();
           const scrollable = block5.offsetHeight - window.innerHeight;
           if (scrollable <= 0) return 0;
@@ -796,6 +929,20 @@ function initCocktailSection() {
         const renderBlock5 = (p) => {
           if (!layout) computeLayout();
 
+          if (layout.isStacked) {
+            if (reducedMotionQuery.matches) {
+              cocktailImg.style.transform = '';
+              return;
+            }
+            const s = lerp(
+              1.08,
+              1.0,
+              easeOutCubic(getViewportRevealProgress(cocktailFrame))
+            );
+            cocktailImg.style.transform = `scale(${s.toFixed(4)})`;
+            return;
+          }
+
           const timelineP = 0.53 + p * 0.47;
           const slide2T = easeInOutCubic(clamp01((timelineP - 0.53) / 0.22));
           const expand4T = easeInOutCubic(clamp01((timelineP - 0.75) / 0.19));
@@ -810,6 +957,12 @@ function initCocktailSection() {
         };
 
         const tick = () => {
+          if (layout && layout.isStacked) {
+            renderBlock5(0);
+            rafId = null;
+            return;
+          }
+
           const diff = targetProgress - currentProgress;
           if (reducedMotionQuery.matches || Math.abs(diff) < 0.0004) {
             currentProgress = targetProgress;
@@ -824,6 +977,16 @@ function initCocktailSection() {
         };
 
         const requestTick = () => {
+          if (layout && layout.isStacked) {
+            if (rafId === null) {
+              rafId = requestAnimationFrame(() => {
+                rafId = null;
+                renderBlock5(0);
+              });
+            }
+            return;
+          }
+
           targetProgress = getScrollProgress();
           if (rafId === null) {
             rafId = requestAnimationFrame(tick);
@@ -831,6 +994,10 @@ function initCocktailSection() {
         };
 
         const handleResize = () => {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
           computeLayout();
           targetProgress = getScrollProgress();
           currentProgress = targetProgress;
@@ -841,6 +1008,10 @@ function initCocktailSection() {
         targetProgress = getScrollProgress();
         currentProgress = targetProgress;
         renderBlock5(currentProgress);
+
+        if (reducedMotionQuery.addEventListener) {
+          reducedMotionQuery.addEventListener('change', handleResize);
+        }
 
         window.addEventListener('scroll', requestTick, { passive: true });
         window.addEventListener('resize', handleResize, { passive: true });
@@ -865,10 +1036,27 @@ function initFlorenceSection() {
       let currentProgress = 0;
       let rafId = null;
 
+      const clearDesktopStyles = () => {
+        frame.style.clipPath = '';
+        img.style.transform = '';
+        content.style.opacity = '';
+        content.style.transform = '';
+        block6.style.removeProperty('--b6-img-w');
+        block6.style.removeProperty('--b6-img-h');
+      };
+
       const computeLayout = () => {
+        const isStacked = splitStackedQuery.matches;
+
+        if (isStacked) {
+          clearDesktopStyles();
+          content.classList.add('is-interactive');
+          layout = { isStacked: true };
+          return;
+        }
+
         const W = window.innerWidth;
         const H = window.innerHeight;
-        const isMobile = W <= 900;
         const aspect =
           img.naturalWidth && img.naturalHeight
             ? img.naturalWidth / img.naturalHeight
@@ -876,52 +1064,24 @@ function initFlorenceSection() {
         const imgBaseW = W;
         const imgBaseH = W / aspect;
 
-        let startRightInset;
-        let endRightInset;
-        let startBottomInset;
-        let endBottomInset;
-        let scale0;
-        let scale1;
-        let x0;
-        let y0;
-        let x1;
-        let y1;
+        const startRightInset = 0;
+        const W0 = Math.max(W - startRightInset, 100);
+        const endW = Math.min(W * 0.46875, H * 0.835);
+        const endRightInset = Math.max(W - endW, 0);
+        const startBottomInset = 0;
+        const endBottomInset = 0;
+        const scale0 = Math.max(W0 / imgBaseW, H / imgBaseH) * 1.01;
+        const x0 = 0;
+        const y0 = -(imgBaseH * scale0 - H) * 0.44;
+        const scale1 = Math.max((endW / 0.84) / imgBaseW, (H / 0.675) / imgBaseH);
+        const x1 = -(imgBaseW * scale1 - endW) * 0.75;
+        const y1 = -(imgBaseH * scale1 - H) * 0.51;
 
-        if (isMobile) {
-          startRightInset = 0;
-          endRightInset = 0;
-          const endH = Math.min(H * 0.48, 380);
-          startBottomInset = 0;
-          endBottomInset = Math.max(H - endH, 0);
-          scale0 = Math.max(W / imgBaseW, H / imgBaseH) * 1.01;
-          x0 = -(imgBaseW * scale0 - W) * 0.5;
-          y0 = -(imgBaseH * scale0 - H) * 0.44;
-          scale1 = Math.max((W / 0.86) / imgBaseW, (endH / 0.68) / imgBaseH);
-          x1 = -(imgBaseW * scale1 - W) * 0.65;
-          y1 = -(imgBaseH * scale1 - endH) * 0.48;
-
-          block6.style.setProperty('--b6-img-w', `${W.toFixed(1)}px`);
-          block6.style.setProperty('--b6-img-h', `${endH.toFixed(1)}px`);
-        } else {
-          startRightInset = 0;
-          const W0 = Math.max(W - startRightInset, 100);
-          const endW = Math.min(W * 0.46875, H * 0.835);
-          endRightInset = Math.max(W - endW, 0);
-          startBottomInset = 0;
-          endBottomInset = 0;
-          scale0 = Math.max(W0 / imgBaseW, H / imgBaseH) * 1.01;
-          x0 = 0;
-          y0 = -(imgBaseH * scale0 - H) * 0.44;
-          scale1 = Math.max((endW / 0.84) / imgBaseW, (H / 0.675) / imgBaseH);
-          x1 = -(imgBaseW * scale1 - endW) * 0.75;
-          y1 = -(imgBaseH * scale1 - H) * 0.51;
-
-          block6.style.setProperty('--b6-img-w', `${endW.toFixed(1)}px`);
-          block6.style.setProperty('--b6-img-h', `${H.toFixed(1)}px`);
-        }
+        block6.style.setProperty('--b6-img-w', `${endW.toFixed(1)}px`);
+        block6.style.setProperty('--b6-img-h', `${H.toFixed(1)}px`);
 
         layout = {
-          isMobile,
+          isStacked: false,
           startRightInset,
           endRightInset,
           startBottomInset,
@@ -936,6 +1096,7 @@ function initFlorenceSection() {
       };
 
       const getScrollProgress = () => {
+        if (layout && layout.isStacked) return 0;
         const rect = block6.getBoundingClientRect();
         const scrollable = block6.offsetHeight - window.innerHeight;
         if (scrollable <= 0) return 0;
@@ -945,8 +1106,19 @@ function initFlorenceSection() {
       const renderBlock6 = (p) => {
         if (!layout) computeLayout();
 
-        const resizeT = easeInOutCubic(clamp01((p - 0.05) / 0.55));
-        const textT = easeOutCubic(clamp01((p - 0.46) / 0.32));
+        if (layout.isStacked) {
+          if (reducedMotionQuery.matches) {
+            img.style.transform = '';
+            return;
+          }
+          const s = lerp(1.08, 1.0, easeOutCubic(getViewportRevealProgress(frame)));
+          img.style.transform = `scale(${s.toFixed(4)})`;
+          return;
+        }
+
+        const effectiveP = reducedMotionQuery.matches ? 1 : p;
+        const resizeT = easeInOutCubic(clamp01((effectiveP - 0.05) / 0.55));
+        const textT = easeOutCubic(clamp01((effectiveP - 0.46) / 0.32));
 
         const curRight = lerp(layout.startRightInset, layout.endRightInset, resizeT);
         const curBottom = lerp(layout.startBottomInset, layout.endBottomInset, resizeT);
@@ -958,13 +1130,17 @@ function initFlorenceSection() {
         img.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) scale(${curScale.toFixed(5)})`;
 
         content.style.opacity = textT.toFixed(4);
-        content.style.transform = layout.isMobile
-          ? `translate3d(0, ${((1 - textT) * 24).toFixed(2)}px, 0)`
-          : `translate3d(${((1 - textT) * 42).toFixed(2)}px, 0, 0)`;
+        content.style.transform = `translate3d(${((1 - textT) * 42).toFixed(2)}px, 0, 0)`;
         content.classList.toggle('is-interactive', textT > 0.25);
       };
 
       const tick = () => {
+        if (layout && layout.isStacked) {
+          renderBlock6(0);
+          rafId = null;
+          return;
+        }
+
         const diff = targetProgress - currentProgress;
         if (reducedMotionQuery.matches || Math.abs(diff) < 0.0004) {
           currentProgress = targetProgress;
@@ -979,6 +1155,16 @@ function initFlorenceSection() {
       };
 
       const requestTick = () => {
+        if (layout && layout.isStacked) {
+          if (rafId === null) {
+            rafId = requestAnimationFrame(() => {
+              rafId = null;
+              renderBlock6(0);
+            });
+          }
+          return;
+        }
+
         targetProgress = getScrollProgress();
         if (rafId === null) {
           rafId = requestAnimationFrame(tick);
@@ -986,6 +1172,10 @@ function initFlorenceSection() {
       };
 
       const handleResize = () => {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
         computeLayout();
         targetProgress = getScrollProgress();
         currentProgress = targetProgress;
@@ -999,6 +1189,10 @@ function initFlorenceSection() {
 
       if (!img.complete) {
         img.addEventListener('load', handleResize, { once: true });
+      }
+
+      if (reducedMotionQuery.addEventListener) {
+        reducedMotionQuery.addEventListener('change', handleResize);
       }
 
       window.addEventListener('scroll', requestTick, { passive: true });
