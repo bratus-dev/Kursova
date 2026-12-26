@@ -4,7 +4,7 @@
   z-index: 1000;
   width: 100%;
   height: 100px;
-  background-color: #1A1C1D;
+  background-color: var(--bg-primary);
   transform: translateY(0);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -13,56 +13,65 @@
   transform: translateY(-100%);
 }
 
+
+
 .burger-menu {
   position: absolute;
-  left: 30px;
   top: 50px;
-  transform: translateY(-50%);
+  left: 30px;
   display: block;
+  transform: translateY(-50%);
 }
 
 .shop-btn {
   position: absolute;
-  left: 78px;
   top: 50px;
-  transform: translateY(-50%);
+  left: 78px;
+  padding: 5px 18px;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 400;
   font-size: 12px;
   line-height: 1;
-  color: #E6E4E1;
+  color: var(--header-btn-color);
   background-color: transparent;
-  border: 1px solid #E6E4E1;
+  border: 1px solid var(--header-btn-color);
   border-radius: 25px;
-  padding: 5px 18px;
   cursor: pointer;
+  transform: translateY(-50%);
   transition: background-color 0.9s ease, color 0.9s ease;
 }
 
 .shop-btn:hover {
-  background-color: #101C35;
-  color: #FFFFFF;
+  color: var(--text-on-accent);
+  background-color: var(--bg-accent);
 }
+
+
 
 .logo {
   position: absolute;
-  left: 50%;
   top: 15px;
-  transform: translateX(-50%);
+  left: 50%;
   display: block;
+  filter: var(--icon-filter);
+  cursor: pointer;
+  transform: translateX(-50%);
 }
+
+
 
 .header-buttons {
   position: absolute;
-  right: 30px;
   top: 50px;
-  transform: translateY(-50%);
+  right: 30px;
   display: flex;
   align-items: center;
   gap: 15px;
+  transform: translateY(-50%);
 }
 
 .header-icon {
   display: block;
+  filter: var(--header-icon-filter);
   cursor: pointer;
 }

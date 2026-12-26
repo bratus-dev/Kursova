@@ -1,10 +1,10 @@
 .intro-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: 156px;
-  background-color: #181A1B;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  background-color: var(--bg-intro);
 }
 
 .intro-text {
@@ -14,27 +14,31 @@
   line-height: 50px;
   text-transform: uppercase;
   text-align: center;
-  color: #E6E4E1;
+  color: var(--text-heading);
 }
+
+
 
 .origin-section {
   position: relative;
   width: 100%;
   height: 176px;
-  background-color: #181A1B;
+  background-color: var(--bg-origin);
 }
 
 .origin-text {
   position: absolute;
-  left: 380px;
   top: 46px;
+  left: 380px;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 400;
   font-size: 42px;
   line-height: 42px;
   text-align: left;
-  color: #E6E4E1;
+  color: var(--text-heading);
 }
+
+
 
 .animated-line {
   display: block;
@@ -69,14 +73,16 @@
   transition-delay: 0.8s;
 }
 
+
+
 .gallery-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
   width: 100%;
   height: 483px;
-  background-color: #181A1B;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 40px;
+  background-color: var(--bg-origin);
 }
 
 .gallery-img {
@@ -86,17 +92,19 @@
   object-fit: cover;
 }
 
+
+
 .description-section {
   position: relative;
   width: 100%;
   height: 173px;
-  background-color: #181A1B;
+  background-color: var(--bg-origin);
 }
 
 .description-text {
   position: absolute;
-  left: 710px;
   top: 20px;
+  left: 710px;
   max-width: 462px;
   max-height: 105px;
   font-family: 'Plus Jakarta Sans', sans-serif;
@@ -104,25 +112,29 @@
   font-size: 20px;
   line-height: 100%;
   text-align: left;
-  color: #E6E4E1;
+  color: var(--block2-desc-color);
 }
 
 .purchase-btn {
   position: absolute;
-  left: 1228px;
   top: 100px;
+  left: 1228px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background-color: transparent;
-  color: #E6E4E1;
+  overflow: hidden;
+  padding: 4px 0 8px 0;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 1;
+  color: var(--btn-muted-color);
+  background-color: transparent;
   border: none;
-  border-bottom: 1.5px solid #E6E4E1;
-  padding: 4px 0 8px 0;
-  overflow: hidden;
+  border-bottom: 1.5px solid var(--btn-muted-color);
   cursor: pointer;
+}
+
+.description-section .purchase-btn .btn-arrow {
+  filter: var(--btn-muted-arrow-filter);
 }

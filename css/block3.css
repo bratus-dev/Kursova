@@ -6,17 +6,17 @@
   position: relative;
   width: 100%;
   height: 360vh;
-  background-color: #181A1B;
+  background-color: var(--bg-patisserie);
 }
 
 .patisserie-container {
   position: sticky;
   top: 0;
+  z-index: 1;
+  overflow: hidden;
   width: 100%;
   height: 100vh;
-  background-color: #181A1B;
-  overflow: hidden;
-  z-index: 1;
+  background-color: var(--bg-patisserie);
 }
 
 .patisserie-layout {
@@ -24,6 +24,8 @@
   width: 100%;
   height: 100%;
 }
+
+
 
 .patisserie-image-container {
   position: absolute;
@@ -41,13 +43,15 @@
 
 .patisserie-section .banner-img {
   position: absolute;
-  left: 50%;
   top: 0;
-  height: auto;
+  left: 50%;
   max-width: none;
+  height: auto;
   transform: translate3d(-50%, calc(50vh - 50%), 0) scale(1.0);
   transform-origin: center center;
 }
+
+
 
 .patisserie-text-left,
 .patisserie-text-right {
@@ -64,8 +68,8 @@
 }
 
 .patisserie-text-left {
-  right: calc(50% + var(--b3-portrait-w) / 2 + 102px);
   top: calc(var(--b3-portrait-top) + var(--b3-portrait-h) * 0.5);
+  right: calc(50% + var(--b3-portrait-w) / 2 + 102px);
   width: min(350px, calc(50% - var(--b3-portrait-w) / 2 - 122px));
   text-align: left;
   transform: translate3d(0, calc(-50% + 38px), 0);
@@ -77,11 +81,12 @@
 
 .patisserie-section .section-description {
   line-height: 1.55;
+  color: var(--copy-muted);
 }
 
 .patisserie-text-right {
-  left: calc(50% + var(--b3-portrait-w) / 2 + 102px);
   bottom: calc(var(--b3-portrait-bottom) + 6px);
+  left: calc(50% + var(--b3-portrait-w) / 2 + 102px);
   width: min(320px, calc(50% - var(--b3-portrait-w) / 2 - 122px));
   text-align: left;
   transform: translate3d(0, 38px, 0);
@@ -91,25 +96,38 @@
   margin-bottom: 25px;
 }
 
+.patisserie-section .section-btn {
+  color: var(--btn-muted-color);
+  border-bottom-color: var(--btn-muted-color);
+}
+
+.patisserie-section .section-btn .btn-arrow {
+  filter: var(--btn-muted-arrow-filter);
+}
+
+
+
 .patisserie-curtain {
   position: absolute;
-  left: 0;
   right: 0;
   bottom: 0;
-  height: 22vh;
-  background-color: #1A1C1D;
-  border-top: 1px solid rgba(230, 228, 225, 0.08);
+  left: 0;
   z-index: 4;
+  height: 22vh;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-subtle);
   pointer-events: none;
   transform: translate3d(0, 100%, 0);
   will-change: transform;
 }
 
+
+
 @media (max-width: 900px) {
   .patisserie-text-left {
-    left: 24px;
-    right: 24px;
     top: 112px;
+    right: 24px;
+    left: 24px;
     width: auto;
     text-align: center;
     transform: translate3d(0, 24px, 0);
@@ -120,9 +138,9 @@
   }
 
   .patisserie-text-right {
-    left: 24px;
     right: 24px;
     bottom: 28px;
+    left: 24px;
     width: auto;
     text-align: center;
     transform: translate3d(0, 24px, 0);

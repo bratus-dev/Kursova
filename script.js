@@ -81,6 +81,132 @@ function initHeader() {
       },
       { passive: true }
     );
+
+    const logo = header.querySelector('.logo');
+    if (logo) {
+      let scrollTopRaf = null;
+
+      const stopScrollToTop = () => {
+        if (scrollTopRaf !== null) {
+          cancelAnimationFrame(scrollTopRaf);
+          scrollTopRaf = null;
+        }
+        window.removeEventListener('wheel', stopScrollToTop);
+        window.removeEventListener('touchstart', stopScrollToTop);
+        window.removeEventListener('mousedown', stopScrollToTop);
+        window.removeEventListener('keydown', handleScrollInterruptKey);
+      };
+
+      const handleScrollInterruptKey = (event) => {
+        if (
+          event.key === 'ArrowUp' ||
+          event.key === 'ArrowDown' ||
+          event.key === 'PageUp' ||
+          event.key === 'PageDown' ||
+          event.key === 'Home' ||
+          event.key === 'End' ||
+          event.key === ' '
+        ) {
+          stopScrollToTop();
+        }
+      };
+
+      logo.addEventListener('click', () => {
+        const startY = window.scrollY;
+        if (startY <= 0) return;
+
+        stopScrollToTop();
+
+        if (reducedMotionQuery.matches) {
+          window.scrollTo(0, 0);
+          return;
+        }
+
+        const duration = Math.min(
+          1100,
+          Math.max(500, Math.round((450 + startY * 0.045) / 100) * 100)
+        );
+        const startTime = performance.now();
+
+        window.addEventListener('wheel', stopScrollToTop, { passive: true });
+        window.addEventListener('touchstart', stopScrollToTop, { passive: true });
+        window.addEventListener('mousedown', stopScrollToTop, { passive: true });
+        window.addEventListener('keydown', handleScrollInterruptKey);
+
+        const step = (now) => {
+          const elapsed = now - startTime;
+          const progress = clamp01(elapsed / duration);
+          const nextY = startY * (1 - easeOutCubic(progress));
+
+          window.scrollTo(0, nextY);
+
+          if (progress < 1) {
+            scrollTopRaf = requestAnimationFrame(step);
+          } else {
+            window.scrollTo(0, 0);
+            stopScrollToTop();
+          }
+        };
+
+        scrollTopRaf = requestAnimationFrame(step);
+      });
+    }
+
+    const THEME_STORAGE_KEY = 'velluto-theme';
+    const rootElement = document.documentElement;
+    const themeToggle = header.querySelector('img[alt="Theme"]');
+
+    const applyTheme = (theme) => {
+      if (theme === 'dark') {
+        rootElement.removeAttribute('data-theme');
+      } else {
+        rootElement.setAttribute('data-theme', 'light');
+      }
+
+      if (themeToggle) {
+        themeToggle.setAttribute(
+          'aria-pressed',
+          theme === 'dark' ? 'true' : 'false'
+        );
+        themeToggle.title =
+          theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme';
+      }
+    };
+
+    try {
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        applyTheme(savedTheme);
+      } else {
+        applyTheme('light');
+      }
+    } catch (e) {
+      applyTheme(
+        rootElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
+      );
+    }
+
+    if (themeToggle) {
+      themeToggle.setAttribute('role', 'button');
+      themeToggle.setAttribute('tabindex', '0');
+
+      const toggleTheme = () => {
+        const isLight = rootElement.getAttribute('data-theme') === 'light';
+        const nextTheme = isLight ? 'dark' : 'light';
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+        } catch (e) {}
+      };
+
+      themeToggle.addEventListener('click', toggleTheme);
+      themeToggle.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          toggleTheme();
+        }
+      });
+    }
   }
 }
 
@@ -218,7 +344,6 @@ function initTextRevealSections() {
 }
 
 
-
 function initGallery() {
   const galleryImages = document.querySelectorAll('.gallery-section .gallery-img');
 
@@ -322,7 +447,6 @@ function initPatisserieSection() {
         block3.style.setProperty('--b3-portrait-bottom', `${bottom1.toFixed(1)}px`);
 
         layout = {
-          W,
           H,
           isMobile,
           top0,
