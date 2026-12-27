@@ -3,7 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VELLUTO — Italian restaurant, patisserie, bistrot, and cocktail bar in the heart of Florence since 1928. Artisanal pastries, Italian cuisine, and cocktails.">
+    <meta name="keywords" content="VELLUTO, Florence restaurant, Firenze ristorante, Italian patisserie, Florence bistrot, Florence cocktail bar, Italian pastries, aperitivo Florence, Via dei Neri">
+    <meta name="author" content="VELLUTO">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#101C35">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="VELLUTO">
+    <meta property="og:title" content="VELLUTO — Ristorante, Patisserie &amp; Cocktail Bar in Florence">
     <title>Restaurant Velluto</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon-dark.svg">
+    <link rel="ard" href="/.well-known/ard.json">
     <script>
       try {
         if (localStorage.getItem('velluto-theme') === 'dark') {
@@ -28,21 +39,32 @@
   </head>
   <body>
     <header class="header">
-      <img src="assets/burger-menu.svg" alt="Menu" class="burger-menu">
-      <button class="shop-btn">SHOP</button>
-      <img src="assets/logo.svg" alt="Velluto" class="logo">
+      <button type="button" class="burger-menu" aria-label="Menu">
+        <img src="assets/burger-menu.svg" alt="" aria-hidden="true">
+      </button>
+      <button type="button" class="shop-btn">SHOP</button>
+      <button type="button" class="logo" aria-label="Velluto — scroll to top">
+        <img src="assets/logo.svg" alt="" aria-hidden="true">
+      </button>
       <div class="header-buttons">
-        <img src="assets/theme.svg" alt="Theme" class="header-icon">
-        <img src="assets/user.svg" alt="User" class="header-icon">
-        <img src="assets/cart.svg" alt="Cart" class="header-icon">
+        <button type="button" class="header-icon" aria-label="Toggle theme" data-theme-toggle>
+          <img src="assets/theme.svg" alt="" aria-hidden="true">
+        </button>
+        <button type="button" class="header-icon" aria-label="User account">
+          <img src="assets/user.svg" alt="" aria-hidden="true">
+        </button>
+        <button type="button" class="header-icon" aria-label="Shopping cart">
+          <img src="assets/cart.svg" alt="" aria-hidden="true">
+        </button>
       </div>
     </header>
+    <main>
     <section class="hero-section">
       <div class="hero-media">
         <img src="assets/hero.webp" alt="Velluto" class="hero-img">
       </div>
       <h1 class="hero-title">Discover the<br>magic of the<br>christmas<br>with VELLUTO</h1>
-      <button class="hero-btn">
+      <button type="button" class="hero-btn">
         <img src="assets/button-arrow.svg" alt="" class="btn-arrow btn-arrow--left">
         <span class="btn-text">GO TO THE SHOP</span>
         <img src="assets/button-arrow.svg" alt="" class="btn-arrow btn-arrow--right">
@@ -70,7 +92,7 @@
     </section>
     <section class="description-section">
       <p class="description-text">Discover exquisite pastries inspired by Italian tradition, where delicate flavors meet thoughtful craftsmanship. Choose your favorites and enjoy a little sweetness, delivered straight to your door.</p>
-      <button class="purchase-btn">
+      <button type="button" class="purchase-btn">
         <img src="assets/button-arrow.svg" alt="" class="btn-arrow btn-arrow--left">
         <span class="btn-text">PURCHASE NOW</span>
         <img src="assets/button-arrow.svg" alt="" class="btn-arrow btn-arrow--right">
@@ -164,6 +186,7 @@
         </div>
       </div>
     </section>
+    </main>
     <footer class="footer-section">
       <div class="footer-band" aria-hidden="true"></div>
       <div class="footer-container">

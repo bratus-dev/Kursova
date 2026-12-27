@@ -162,7 +162,7 @@ function initHeader() {
 
     const THEME_STORAGE_KEY = 'velluto-theme';
     const rootElement = document.documentElement;
-    const themeToggle = header.querySelector('img[alt="Theme"]');
+    const themeToggle = header.querySelector('[data-theme-toggle]');
 
     const applyTheme = (theme) => {
       if (theme === 'dark') {
@@ -195,9 +195,6 @@ function initHeader() {
     }
 
     if (themeToggle) {
-      themeToggle.setAttribute('role', 'button');
-      themeToggle.setAttribute('tabindex', '0');
-
       const toggleTheme = () => {
         const isLight = rootElement.getAttribute('data-theme') === 'light';
         const nextTheme = isLight ? 'dark' : 'light';
@@ -208,12 +205,6 @@ function initHeader() {
       };
 
       themeToggle.addEventListener('click', toggleTheme);
-      themeToggle.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          toggleTheme();
-        }
-      });
     }
   }
 }

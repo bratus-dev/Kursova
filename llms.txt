@@ -1,0 +1,26 @@
+# VELLUTO
+
+> VELLUTO is a historic Italian restaurant, patisserie, bistrot, and cocktail bar in the heart of Florence since 1928, located at Via dei Neri, 12, 50138 Firenze. Open daily from 9:00 AM to 11:00 PM.
+
+## Pages
+
+- [Home](/)
+<!-- - [Home](https://example.com/) -->
+<!-- - [Bistrot](https://example.com/bistrot) -->
+<!-- - [Patisserie](https://example.com/patisserie) -->
+<!-- - [Cocktail Bar](https://example.com/cocktail-bar) -->
+<!-- - [Shop](https://example.com/shop) -->
+
+## Overview
+
+- **Patisserie:** Artisanal Italian pastries inspired by Florentine tradition and craftsmanship.
+- **Bistrot:** Italian dining blending timeless traditions with a contemporary touch, from lunch to dinner.
+- **Cocktail Bar:** Classic and creative Italian aperitivo and signature cocktails.
+- **In the Heart of Florence:** Part of Florence's timeless charm since 1928.
+
+## Contact
+
+- Address: Via dei Neri, 12, 50138 Firenze
+- Phone: +39 055 1928 082
+- Email: hello@velluto.it
+- Hours: Mon - Sun, 9:00 AM - 11:00 PM
